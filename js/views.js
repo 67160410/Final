@@ -109,4 +109,30 @@ const Views = {
   loading: () => {
     return '<div class="loading">⏳ กำลังโหลด...</div>';
   },
+  // Error View (User-friendly message)
+error: (message = "เกิดข้อผิดพลาดในการโหลดข้อมูล กรุณาลองใหม่อีกครั้ง") => {
+  return `
+    <div class="error-view" style="
+      text-align: center;
+      padding: 40px;
+      background: #ffe6e6;
+      border-radius: 8px;
+      border: 1px solid #ff9999;
+      color: #cc0000;
+    ">
+      <h2>⚠️ เกิดข้อผิดพลาด</h2>
+      <p>${message}</p>
+      <br>
+      <a href="#/" style="
+        padding: 10px 20px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+      ">
+        กลับหน้า Home
+      </a>
+    </div>
+  `;
+},
 };

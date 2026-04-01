@@ -14,7 +14,8 @@ class Router {
   }
 
   // Handle navigation
-  async navigate() {
+async navigate() {
+  try {
     const hash = window.location.hash.slice(2) || "/"; // ตัด "#/"
     const parts = hash.split("/").filter(Boolean);
     const page = parts[0] || "home";
@@ -34,20 +35,20 @@ class Router {
         break;
 
       case "movies":
-        try {
-          const movies = await API.getMovies();
-          appDiv.innerHTML = Views.movieList(movies);
+        try{
+        const movies = await API.getMovies();
+        appDiv.innerHTML = Views.movieList(movies);
         } catch (error) {
-          appDiv.innerHTML = `<div class="error">Error loading movies: ${error.message}</div>`;
+          appDiv.innerHTML = Views.error("ไม่สามารถโหลดรายชื่อภาพยนตร์ได้");
         }
         break;
 
       case "movie":
         try {
-          const movie = await API.getMovieById(param);
-          appDiv.innerHTML = Views.movieDetail(movie);
+        const movie = await API.getMovieById(param);
+        appDiv.innerHTML = Views.movieDetail(movie);
         } catch (error) {
-          appDiv.innerHTML = `<div class="error">Error loading movie: ${error.message}</div>`;
+          appDiv.innerHTML = Views.error("ไม่สามารถโหลดรายชื่อภาพยนตร์ได้");
         }
         break;
 
@@ -61,7 +62,16 @@ class Router {
 
     // Update active nav link
     this.updateNavigation();
+
+  } catch (error) {
+
+    console.error("Navigation error:", error);
+
+    document.getElementById("app").innerHTML = 
+      Views.error("เกิดข้อผิดพลาดในการเปลี่ยนหน้า");
+    ;
   }
+}
 
   // Update active navigation link
   updateNavigation() {
