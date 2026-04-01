@@ -4,7 +4,7 @@
 const API = {
   // OMDB API Configuration
   // หาได้ที่: https://www.omdbapi.com/apikey.aspx
-  API_KEY: "XXXXXXXX", // ⚠️ แก้ตรงนี้ด้วย API key ของคุณ
+  API_KEY: "b2baa376", // ⚠️ แก้ตรงนี้ด้วย API key ของคุณ
   BASE_URL: "https://www.omdbapi.com",
 
   // Cache ข้อมูลเพื่อลด API calls
